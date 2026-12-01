@@ -610,7 +610,7 @@ window.ART = [
     "title": "Three's Company",
     "category": "Fine Art",
     "status": "available",
-    "price": null,
+    "price": 350,
     "description": "A green parrot, a lemur and a tiger appear among raised corrugated bamboo forms against black."
   },
   {
