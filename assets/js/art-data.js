@@ -77,7 +77,8 @@ window.ART = [
     "category": "Fine Art",
     "status": "available",
     "price": null,
-    "description": "A white-furred lemur with a dark face peeks from the base of tall bamboo against turquoise."
+    "description": "A white-furred lemur with a dark face peeks from the base of tall bamboo against turquoise.",
+    "hideFromShop": true
   },
   {
     "file": "mixed/lemur-pair-blue.jpg",
@@ -98,7 +99,8 @@ window.ART = [
     "price": 500,
     "description": "Two wide-eyed lemurs peek through an overlapping lattice of bamboo against teal green.",
     "dimensions": "16 × 24 in",
-    "materials": "Cardboard and acrylic on canvas"
+    "materials": "Cardboard and acrylic on canvas",
+    "hideFromShop": true
   },
   {
     "file": "mixed/lemur-green.jpg",
@@ -106,7 +108,8 @@ window.ART = [
     "category": "Fine Art",
     "status": "available",
     "price": null,
-    "description": "A dark-faced lemur with bright yellow eyes emerges from layered bamboo against green."
+    "description": "A dark-faced lemur with bright yellow eyes emerges from layered bamboo against green.",
+    "hideFromShop": true
   },
   {
     "file": "mixed/giraffes-turquoise.jpg",
@@ -175,7 +178,8 @@ window.ART = [
     "category": "Fine Art",
     "status": "available",
     "price": null,
-    "description": "A seated black cat with a decorative collar appears before layered pyramids against a gold-colored background."
+    "description": "A seated black cat with a decorative collar appears before layered pyramids against a gold-colored background.",
+    "hideFromShop": true
   },
   {
     "file": "mixed/cave-horse-framed.jpg",
@@ -617,14 +621,6 @@ window.ART = [
     "description": "An orange-and-white cat reclines with its fluffy tail curved along the foreground."
   },
   {
-    "file": "new-work-20261124/spotted-cat-red-sofa.jpg",
-    "title": "Couch Potato",
-    "category": "Fine Art",
-    "status": "sold",
-    "price": null,
-    "description": "A spotted cat stretches across a red upholstered sofa beneath a glowing wall lantern."
-  },
-  {
     "file": "new-work-20261124/horse-blue-sofa.jpg",
     "title": "Tango",
     "category": "Fine Art",
@@ -704,7 +700,7 @@ function injectBadges() {
     var piece = byFile[key];
     var card = img.closest('.art-card');
     if (window.enhanceArtPhoto) window.enhanceArtPhoto(card, key);
-    if (card.closest('[data-print-gallery]')) addPrintOptions(card, piece, img, key);
+    if (!card.hasAttribute('data-art-set') && card.closest('[data-print-gallery]')) addPrintOptions(card, piece, img, key);
     if (!piece || !['available', 'sold'].includes(piece.status) || card.querySelector('.badge')) return;
     var badge = document.createElement('span');
     badge.className = 'badge ' + piece.status;
@@ -728,12 +724,26 @@ function injectBadges() {
 
 /* Renders the Available Works page, grouped by category */
 function renderShop(containerId) {
+  var catFaces = [];
+  var catFaceSet = {
+    title: 'Cat Face I–IV',
+    category: 'Fine Art',
+    status: 'available',
+    price: null,
+    images: catFaces
+  };
   var root = document.getElementById(containerId);
   if (!root) return;
   var groups = {};
   window.ART.forEach(function (p) {
-    if (p.status !== 'available') return;
-    (groups[p.category] = groups[p.category] || []).push(p);
+    if (p.status !== 'available' || p.hideFromShop) return;
+    var group = (groups[p.category] = groups[p.category] || []);
+    if (/^Cat Face (I|II|III|IV)$/.test(p.title)) {
+      if (!catFaces.length) group.push(catFaceSet);
+      catFaces.push(p);
+      return;
+    }
+    group.push(p);
   });
   var order = ['Fine Art', 'Shadow Boxes', 'Pet Portraits', 'Murals'];
   var any = false;
@@ -751,10 +761,13 @@ function renderShop(containerId) {
       var fig = document.createElement('figure');
       fig.className = 'art-card';
       fig.style.position = 'relative';
+      if (p.images) fig.setAttribute('data-art-set', '');
       fig.innerHTML =
         '<span class="badge available">Available</span>' +
-        '<a href="assets/img/' + p.file + '" target="_blank">' +
-        '<img src="assets/img/' + p.file + '" alt="' + (p.alt || p.title) + '" loading="lazy"></a>' +
+        (p.images || [p]).map(function (image) {
+          return '<a style="display:block" href="assets/img/' + image.file + '" target="_blank">' +
+            '<img src="assets/img/' + image.file + '" alt="' + (image.alt || image.title) + '" loading="lazy"></a>';
+        }).join('') +
         '<figcaption><strong>' + p.title + '</strong><br>' +
         (p.description ? '<span class="art-description">' + p.description + '</span><br>' : '') +
         (p.dimensions ? 'Size: ' + p.dimensions + '<br>' : '') +
