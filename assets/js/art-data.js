@@ -11,6 +11,16 @@
    ============================================================ */
 window.ART = [
   {
+    "file": "mixed/quality-time.jpg",
+    "title": "Quality Time",
+    "category": "Fine Art",
+    "status": "available",
+    "price": 700,
+    "description": "A cow and a pig snack on popcorn in blue armchairs in front of a television.",
+    "dimensions": "30 × 20 in",
+    "materials": "Acrylic and oil pastel on canvas"
+  },
+  {
     "file": "mixed/chameleon-rainbow.jpg",
     "title": "Rainbow Chameleon",
     "category": "Fine Art",
