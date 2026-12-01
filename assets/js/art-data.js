@@ -685,8 +685,9 @@ function injectBadges() {
     var key = img.dataset.artFile || src.replace('assets/img/', '');
     var piece = byFile[key];
     var card = img.closest('.art-card');
+    if (card.hasAttribute('data-art-set')) return;
     if (window.enhanceArtPhoto) window.enhanceArtPhoto(card, key);
-    if (!card.hasAttribute('data-art-set') && card.closest('[data-print-gallery]')) addPrintOptions(card, piece, img, key);
+    if (card.closest('[data-print-gallery]')) addPrintOptions(card, piece, img, key);
     if (!piece || !['available', 'sold'].includes(piece.status) || card.querySelector('.badge')) return;
     var badge = document.createElement('span');
     badge.className = 'badge ' + piece.status;
@@ -716,6 +717,7 @@ function renderShop(containerId) {
     category: 'Fine Art',
     status: 'available',
     price: null,
+    description: 'Four original paintings sold together as one set.',
     images: catFaces
   };
   var root = document.getElementById(containerId);
@@ -751,6 +753,7 @@ function renderShop(containerId) {
       fig.innerHTML =
         '<span class="badge available">Available</span>' +
         (p.images || [p]).map(function (image) {
+          if (p.images) return '<img style="display:block;height:auto;margin-bottom:0.75rem" src="assets/img/' + image.file + '" alt="' + image.title + '" loading="lazy">';
           return '<a style="display:block" href="assets/img/' + image.file + '" target="_blank">' +
             '<img src="assets/img/' + image.file + '" alt="' + (image.alt || image.title) + '" loading="lazy"></a>';
         }).join('') +
@@ -759,7 +762,7 @@ function renderShop(containerId) {
         (p.dimensions ? 'Size: ' + p.dimensions + '<br>' : '') +
         (p.materials ? '<span class="art-materials">Materials: ' + p.materials + '</span><br>' : '') +
         '<span class="price-line">Original artwork: ' + artPriceLabel(p) +
-        ' · <a href="commission.html?v=collector-20260911&piece=' + encodeURIComponent(p.title) + '">Ask about this piece →</a></span></figcaption>';
+        ' · <a href="commission.html?v=collector-20260911&piece=' + encodeURIComponent(p.title) + '">' + (p.images ? 'Ask about the set' : 'Ask about this piece') + ' →</a></span></figcaption>';
       grid.appendChild(fig);
     });
     root.appendChild(grid);

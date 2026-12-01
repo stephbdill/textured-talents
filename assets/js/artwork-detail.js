@@ -1,6 +1,14 @@
 (function () {
   'use strict';
   var file = new URLSearchParams(location.search).get('piece');
+  if (/^mixed\/cat-face-(purple|red|blue|teal-eyes)\.jpg$/.test(file || '')) {
+    location.replace('fine-art.html#cat-face-series');
+    return;
+  }
+  if (file === 'mixed/bastet-cat-gold.jpg') {
+    location.replace('fine-art.html');
+    return;
+  }
   var photo = (window.ART_PHOTO_UPDATES || {})[file];
   var root = document.getElementById('artwork-detail');
   if (!photo) {
