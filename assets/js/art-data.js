@@ -250,20 +250,6 @@ window.ART = [
     "description": "Tall green bamboo stems and sweeping dark leaves rise across a warm beige wall."
   },
   {
-    "file": "boxes/shadowbox-miniature-town.jpg",
-    "title": "Restaurantville",
-    "dimensions": "12 × 20 in",
-    "materials": "Cardboard, wood, metal, rocks, plants, tiger lilies, plastic, watercolor, oil pastel, acrylic, glue, cellophane, and markers",
-    "aliases": [
-      "The Little Town"
-    ],
-    "soldPrice": 550,
-    "category": "Shadow Boxes",
-    "status": "sold",
-    "price": null,
-    "description": "Miniature buildings and colorful storefront signs crowd a narrow town scene, with greenery tucked between the structures."
-  },
-  {
     "file": "boxes/shadowbox-mountain-village.jpg",
     "title": "Mountain Village",
     "category": "Shadow Boxes",
