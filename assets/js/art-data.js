@@ -437,10 +437,10 @@ window.ART = [
     "file": "mixed/napoleon-dynamite.jpg",
     "title": "Napoleon Dynamite",
     "category": "Fine Art",
-    "status": "available",
-    "price": 1000,
-    "alt": "Napoleon Dynamite: an orange dog facing a green dinosaur in a framed scene",
-    "description": "An orange dog faces a green dinosaur pictured in a frame, bringing the two animals nose to nose."
+    "status": "sold",
+    "price": null,
+    "alt": "Napoleon Dynamite: an orange dog seeing a green dinosaur in a mirror",
+    "description": "An orange dog looks into a mirror and sees a green dinosaur."
   },
   {
     "file": "mixed/lemurs-bamboo-green.jpg",
