@@ -173,15 +173,6 @@ window.ART = [
     "description": "A horse looks over a stable door framed by ridged siding, with a dark window behind its pale mane."
   },
   {
-    "file": "mixed/bastet-cat-gold.jpg",
-    "title": "Bastet",
-    "category": "Fine Art",
-    "status": "available",
-    "price": null,
-    "description": "A seated black cat with a decorative collar appears before layered pyramids against a gold-colored background.",
-    "hideFromShop": true
-  },
-  {
     "file": "mixed/cave-horse-framed.jpg",
     "title": "Cave Horse",
     "category": "Fine Art",
