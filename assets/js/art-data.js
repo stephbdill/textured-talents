@@ -153,7 +153,7 @@ window.ART = [
     "title": "Klimpt Art",
     "category": "Fine Art",
     "status": "available",
-    "price": 150,
+    "price": 250,
     "description": "A stylized horse's head fills a gold-colored composition of bright geometric blocks and dotted patterns."
   },
   {
