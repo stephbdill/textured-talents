@@ -753,18 +753,31 @@ window.ART_PHOTO_UPDATES = {
     "detailHeight": 1614
   },
   "new-work-20261124/spotted-cat-red-sofa.jpg": {
-    "title": "Couch Potato",
+    "title": "The Zzz’s",
     "recommended": [],
-    "proof": [],
+    "proof": [
+      [
+        6,
+        9
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        20,
+        30
+      ]
+    ],
     "reference": false,
-    "original": "assets/img/new-work-20261124/spotted-cat-red-sofa.jpg",
-    "preview": "assets/img/new-work-20261124/spotted-cat-red-sofa-preview.webp",
-    "previewWidth": 1000,
-    "previewHeight": 750,
-    "detail": "assets/img/new-work-20261124/spotted-cat-red-sofa-detail.webp",
-    "detailWidth": 2400,
-    "detailHeight": 1800,
-    "printNote": "Please inquire about print sizes and pricing. A print and color proof is required before production."
+    "original": "assets/img/new-work-20261124/the-zzzs-cropped.webp",
+    "preview": "assets/img/new-work-20261124/the-zzzs-cropped.webp",
+    "previewWidth": 1500,
+    "previewHeight": 1003,
+    "detail": "assets/img/new-work-20261124/the-zzzs-cropped.webp",
+    "detailWidth": 1500,
+    "detailHeight": 1003,
+    "printNote": "4 × 6 in is the recommended starting size. Please inquire about pricing. Larger sizes, including 20 × 30 in from an enlarged file, require a sample print."
   },
   "new-work-20261124/horse-blue-sofa.jpg": {
     "title": "Tango",
