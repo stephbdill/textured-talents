@@ -511,3 +511,8 @@ footer a:hover { text-decoration: underline; }
 
 .artwork-detail-card h1 { color: var(--charcoal); }
 #print-price-summary { grid-column: 1 / -1; font-weight: 600; }
+
+/* Keep print previews uncropped and cards aligned across aspect ratios. */
+.available-prints-gallery .art-card > a { background: #eee8dc; border-radius: 6px; }
+.available-prints-gallery .art-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.available-prints-gallery .print-options { justify-content: center; }
